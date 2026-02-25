@@ -1,0 +1,22 @@
+<div class="details">
+  <div class="p-5 text-center bg-body-tertiary rounded-3">
+    <h1 class="text-body-emphasis"><%= @restaurant.name %></h1>
+    <p class="lead">🍽️<%= @restaurant.category %></p>
+    <p class="lead">🏠<%= @restaurant.address %></p>
+    <p class="lead">📞<%= @restaurant.phone_number %></p>
+  </div>
+</div>
+
+<div class="reviews">
+  <% @restaurant.reviews.each do |review| %>
+    <div class="card mt-3">
+      <div class="card-body">
+        <span>⭐<strong><%= review.rating %></strong> </span><span><%= review.content %></span>
+      </div>
+    </div>
+  <% end %>
+  <%# <%= link_to "Add review", new_restaurant_review_path(@restaurant), class: "btn btn-primary mt-3"%>
+</div>
+<div class="mt-4">
+  <%= render "/reviews/form" %>
+</div>
